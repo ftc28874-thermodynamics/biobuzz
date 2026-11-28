@@ -8,9 +8,8 @@ import com.qualcomm.robotcore.util.Range;
 
 public class Shooter {
     private static ElapsedTime runtime = new ElapsedTime();
-    private static DcMotorEx shooterTop = null;
-    private static DcMotorEx shooterBottom = null;
-    private static final double COUNTS_PER_REVOLUTION = 28;
+    private static DcMotorEx shooterMotor = null;
+    private static final double COUNTS_PER_REVOLUTION = 28.0;
 
     private static final double SHOOTER_RPM_HIGH = 6000.0;
     private static final double SHOOTER_RPM_LOW = 100.0;
@@ -45,14 +44,41 @@ public class Shooter {
     }
 
     public static void init(HardwareMap hwMap) {
-        shooterTop = hwMap.get(DcMotorEx.class, "shooterTop");
-        shooterBottom = hwMap.get(DcMotorEx.class, "shooterBottom");
+        shooterMotor = hwMap.get(DcMotorEx.class, "shooterU");
 
-        shooterBottom.setDirection(DcMotorSimple.Direction.FORWARD);
-        shooterTop.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
-        shooterBottom.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        shooterTop.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        runtime.reset();
+    }
+
+    /**
+     * Sets power to the shooter motor.
+     */
+    public static void setPower(double power) {
+        if (shooterMotor != null) {
+            shooterMotor.setPower(power);
+        }
+    }
+
+    /**
+     * Stops the shooter motor and resets PID accumulators.
+     */
+    public static void stop() {
+        setPower(0.0);
+        integralSum = 0;
+        lastError = 0;
+    }
+
+    /**
+     * Gets the current RPM of the shooter motor (6000 RPM goBILDA bare motor).
+     * @return Current speed in Revolutions Per Minute (RPM)
+     */
+    public static double getCurrentRPM() {
+        if (shooterMotor == null) return 0.0;
+
+        double ticksPerSecond = shooterMotor.getVelocity();
+        return (ticksPerSecond / COUNTS_PER_REVOLUTION) * 60.0;
     }
 
     public static double PIDControl(double reference, double state) {
