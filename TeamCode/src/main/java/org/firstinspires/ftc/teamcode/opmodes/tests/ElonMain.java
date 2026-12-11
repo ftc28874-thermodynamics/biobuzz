@@ -2,18 +2,17 @@
 
 package org.firstinspires.ftc.teamcode.opmodes.tests;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 
 
-@TeleOp(name="Drive Test")
+@TeleOp(name="ElonMain")
 
-public class driveTest extends LinearOpMode {
+public class ElonMain extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.
     private ElapsedTime runtime = new ElapsedTime();
@@ -21,6 +20,11 @@ public class driveTest extends LinearOpMode {
     private DcMotor driveBL = null;
     private DcMotor driveFR = null;
     private DcMotor driveBR = null;
+    private DcMotor intake;
+    private DcMotor shooterD;
+    private DcMotor shooterU;
+    private Servo stopper;
+
 
     @Override
     public void runOpMode() {
@@ -31,7 +35,10 @@ public class driveTest extends LinearOpMode {
         driveBL = hardwareMap.get(DcMotor.class, "driveBL");
         driveFR = hardwareMap.get(DcMotor.class, "driveFR");
         driveBR = hardwareMap.get(DcMotor.class, "driveBR");
-
+        intake = hardwareMap.get(DcMotor.class, "intake");
+        shooterD = hardwareMap.get(DcMotor.class, "ShooterD");
+        shooterU = hardwareMap.get(DcMotor.class, "ShooterU");
+        stopper = hardwareMap.get(Servo.class, "stopper");
 
         driveFL.setDirection(DcMotor.Direction.REVERSE);
         driveBL.setDirection(DcMotor.Direction.REVERSE);
@@ -74,33 +81,38 @@ public class driveTest extends LinearOpMode {
                 backRightPower  /= max;
             }
 
-            // This is test code:
-            //
-            // Uncomment the following code to test your motor directions.
-            // Each button should make the corresponding motor run FORWARD.
-            //   1) First get all the motors to take to correct positions on the robot
-            //      by adjusting your Robot Configuration if necessary.
-            //   2) Then make sure they run in the correct direction by modifying the
-            //      the setDirection() calls above.
-            // Once the correct motors move in the correct direction re-comment this code.
-
-            /*
-            frontLeftPower  = gamepad1.x ? 1.0 : 0.0;  // X gamepad
-            backLeftPower   = gamepad1.a ? 1.0 : 0.0;  // A gamepad
-            frontRightPower = gamepad1.y ? 1.0 : 0.0;  // Y gamepad
-            backRightPower  = gamepad1.b ? 1.0 : 0.0;  // B gamepad
-            */
-
             // Send calculated power to wheels
             driveFL.setPower(frontLeftPower);
             driveFR.setPower(frontRightPower);
             driveBL.setPower(backLeftPower);
             driveBR.setPower(backRightPower);
 
-            // Show the elapsed game time and wheel power.
-            telemetry.addData("Status", "Run Time: " + runtime.toString());
-            telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
-            telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
-            telemetry.update();
+            if (gamepad1.right_trigger > 0.05) {
+                ;
+                intake.setPower(1);
+            } else {
+                intake.setPower(0);
+            }
+            if (gamepad1.left_trigger > 0.05) {
+                ;
+                intake.setPower(-1);
+            } else {
+                intake.setPower(0);
+            }
+            if (gamepad1.dpad_up) {
+                ;
+                shooterU.setPower(0.5);
+                shooterD.setPower(0.5);
+            } else {
+                shooterU.setPower(0);
+                shooterD.setPower(0);
+            }
+            if (gamepad1.right_bumper) {
+                ;
+                stopper.setPosition(1);
+            } else {
+                stopper.setPosition(0.5);
+            }
         }
-    }}
+    }
+}
