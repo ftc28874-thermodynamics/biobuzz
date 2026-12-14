@@ -92,11 +92,11 @@ public class ri5wAuto extends LinearOpMode {
         driveFR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         driveBR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        Shooter.init(hardwareMap);
-        intake = new Intake(hardwareMap);
+
 
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
-        // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
+        // Pushing the left stick forward MUST make robot go forw
+        // ard. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
 
         // Wait for the game to start (driver presses START)
@@ -107,31 +107,13 @@ public class ri5wAuto extends LinearOpMode {
         driveFL.setPower(0.25);
         driveBL.setPower(0.25);
 
-        sleep(750);
+        sleep(500);
 
         driveFR.setPower(0);
         driveBR.setPower(0);
         driveFL.setPower(0);
         driveBL.setPower(0);
-        // run until the end of the match (driver presses STOP)
-        while (getRuntime() < 10.0) {
-            Shooter.setPower(Shooter.PIDControl(2700, Shooter.getCurrentRPM()));
-            if (Shooter.getCurrentRPM() > 2000) {
-                Intake.runIntake(1);
-            }
-            telemetry.addData("Status", "Run Time: " + runtime.toString());
-            telemetry.addData("shooter rpm", Shooter.getCurrentRPM());
-            telemetry.addData("intake running", (Shooter.getCurrentRPM() > 2500));
-            telemetry.update();
-        }
 
-        Shooter.setPower(0);
-        Intake.stopIntake();
-
-        // Show the elapsed game time and wheel power.
-        telemetry.addData("Status", "Run Time: " + runtime.toString());
-        telemetry.addData("shooter rpm", Shooter.getCurrentRPM());
-        telemetry.addData("intake running", (Shooter.getCurrentRPM() > 2500));
         telemetry.update();
     }
 }

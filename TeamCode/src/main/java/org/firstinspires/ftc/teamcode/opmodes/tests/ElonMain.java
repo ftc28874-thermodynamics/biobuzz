@@ -20,11 +20,6 @@ public class ElonMain extends LinearOpMode {
     private DcMotor driveBL = null;
     private DcMotor driveFR = null;
     private DcMotor driveBR = null;
-    private DcMotor intake;
-    private DcMotor shooterD;
-    private DcMotor shooterU;
-    private Servo stopper;
-    private Servo flower;
 
 
     @Override
@@ -36,11 +31,7 @@ public class ElonMain extends LinearOpMode {
         driveBL = hardwareMap.get(DcMotor.class, "driveBL");
         driveFR = hardwareMap.get(DcMotor.class, "driveFR");
         driveBR = hardwareMap.get(DcMotor.class, "driveBR");
-        intake = hardwareMap.get(DcMotor.class, "intake");
-        shooterD = hardwareMap.get(DcMotor.class, "ShooterD");
-        shooterU = hardwareMap.get(DcMotor.class, "ShooterU");
-        stopper = hardwareMap.get(Servo.class, "stopper");
-        flower = hardwareMap.get(Servo.class, "flower");
+
 
         driveFL.setDirection(DcMotor.Direction.REVERSE);
         driveBL.setDirection(DcMotor.Direction.REVERSE);
@@ -89,32 +80,7 @@ public class ElonMain extends LinearOpMode {
             driveBL.setPower(backLeftPower);
             driveBR.setPower(backRightPower);
 
-            if (gamepad1.right_bumper) {
-                ;
-                intake.setPower(-1);
-            } else {
-                intake.setPower(0);
-            }
-            if (gamepad1.left_bumper) {
-                ;
-                intake.setPower(1);
-            } else {
-                intake.setPower(0);
-            }
-            if (gamepad1.dpad_up) {
-                ;
-                shooterU.setPower(-1);
-                shooterD.setPower(1);
-            } else {
-                shooterU.setPower(0);
-                shooterD.setPower(0);
-            }
-            if (gamepad1.b) {
-                ;
-                stopper.setPosition(0);
-            } else {
-                stopper.setPosition(0.3);
-            }
+
         }
     }
 }
